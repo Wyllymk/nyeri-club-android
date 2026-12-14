@@ -35,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -42,8 +43,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -57,6 +72,7 @@ import com.roozbehzarei.superwebview.data.model.Downloadable
 import com.roozbehzarei.superwebview.shared.WebAppConfig
 import com.roozbehzarei.superwebview.ui.theme.SuperWebViewTheme
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -99,6 +115,22 @@ class MainActivity : ComponentActivity() {
 private fun MainScreen() {
     var progress by rememberSaveable { mutableIntStateOf(0) }
     var fullScreenView: View? by remember { mutableStateOf(null) }
+    var splashVisible by remember { mutableStateOf(true) }
+    val splashAlpha by animateFloatAsState(
+        targetValue = if (splashVisible) 1f else 0f,
+        animationSpec = tween(450),
+        label = "splashAlpha"
+    )
+    LaunchedEffect(progress) {
+        if (progress >= 100 && splashVisible) {
+            delay(250)
+            splashVisible = false
+        }
+    }
+    LaunchedEffect(Unit) {
+        delay(6000)
+        splashVisible = false
+    }
 
     Box(
         Modifier.fillMaxSize()
@@ -111,6 +143,9 @@ private fun MainScreen() {
             },
         )
         ProgressIndicator(progress)
+        if (splashAlpha > 0f) {
+            SplashOverlay(alpha = splashAlpha)
+        }
     }
 
     // Shows the full-screen view (e.g., for videos) when fullScreenView is not null
@@ -118,6 +153,39 @@ private fun MainScreen() {
         AndroidView(modifier = Modifier.fillMaxSize(), factory = { context -> fullScreenView!! })
     }
 
+}
+
+/**
+ * Splash overlay shown while the app loads. Green background with the club
+ * logo centred, animated in, then fading out once the page is ready.
+ */
+@Composable
+private fun SplashOverlay(alpha: Float) {
+    val logoScale by animateFloatAsState(
+        targetValue = 1f,
+        animationSpec = tween(700, easing = FastOutSlowInEasing),
+        label = "logoScale"
+    )
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .alpha(alpha)
+            .background(Color(0xFF0F6145)),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Image(
+                painter = painterResource(R.mipmap.ic_launcher_foreground),
+                contentDescription = "Nyeri Club",
+                modifier = Modifier
+                    .scale(logoScale)
+                    .size(128.dp)
+            )
+        }
+    }
 }
 
 /**

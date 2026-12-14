@@ -8,13 +8,13 @@ The Nyeri Club web app wrapped as an Android app. Built from
 Get the latest APK from the releases page:
 https://github.com/Wyllymk/nyeri-club-android/releases/latest
 
-Direct link for version 2.9.2:
-https://github.com/Wyllymk/nyeri-club-android/releases/download/v2.9.2/NyeriClub-2.9.2.apk
+Direct link for version 2.9.3:
+https://github.com/Wyllymk/nyeri-club-android/releases/download/v2.9.3/NyeriClub-2.9.3.apk
 
 - **App name:** Nyeri Club
 - **Package:** `ke.co.nyericlub.app`
 - **Site:** https://app.nyericlub.co.ke
-- **Version:** 2.9.2 (versionCode 292)
+- **Version:** 2.9.3 (versionCode 293)
 
 The app loads the live site. When the site changes, the app shows the change
 the next time it opens. There is no store update for a site change.
@@ -41,17 +41,17 @@ cd SuperWebView
 
 The APK lands in `SuperWebView/androidApp/build/outputs/apk/release/`.
 
-A built copy sits at `NyeriClub-2.9.2.apk` in this folder.
+A built copy sits at `NyeriClub-2.9.3.apk` in this folder.
 
 Debug build: `./gradlew assembleDebug`
 
 ## Install on a phone
 
-1. Copy `NyeriClub-2.9.2.apk` to the phone.
+1. Copy `NyeriClub-2.9.3.apk` to the phone.
 2. Tap it, and allow installs from that app when the phone asks.
 3. Open Nyeri Club. It loads https://app.nyericlub.co.ke.
 
-With the phone on USB: `adb install NyeriClub-2.9.2.apk`
+With the phone on USB: `adb install NyeriClub-2.9.3.apk`
 
 ## Change the site
 
