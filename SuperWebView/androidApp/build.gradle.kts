@@ -19,8 +19,8 @@ android {
         applicationId = "ke.co.nyericlub.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 294
-        versionName = "2.9.4"
+        versionCode = 295
+        versionName = "2.9.5"
     }
 
     signingConfigs {
