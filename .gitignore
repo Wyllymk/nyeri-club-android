@@ -1,0 +1,18 @@
+# Secrets — never commit the release keystore or its passwords.
+keys/
+*.jks
+*.keystore
+keystore.properties
+
+# Build outputs.
+*.apk
+*.aab
+SuperWebView/.gradle/
+SuperWebView/build/
+SuperWebView/**/build/
+SuperWebView/local.properties
+SuperWebView/.idea/
+SuperWebView/**/*.iml
+SuperWebView/.kotlin/
+" instructions">
+Top-level gitignore for the Android app repo: keep secrets and build outputs out.
