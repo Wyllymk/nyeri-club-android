@@ -3,6 +3,14 @@
 The Nyeri Club web app wrapped as an Android app. Built from
 [SuperWebView](https://github.com/roozbehzarei/SuperWebView) (MIT).
 
+## Download the APK
+
+Get the latest APK from the releases page:
+https://github.com/Wyllymk/nyeri-club-android/releases/latest
+
+Direct link for version 2.9.2:
+https://github.com/Wyllymk/nyeri-club-android/releases/download/v2.9.2/NyeriClub-2.9.2.apk
+
 - **App name:** Nyeri Club
 - **Package:** `ke.co.nyericlub.app`
 - **Site:** https://app.nyericlub.co.ke
