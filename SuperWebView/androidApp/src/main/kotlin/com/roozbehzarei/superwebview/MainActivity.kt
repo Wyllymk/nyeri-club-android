@@ -29,7 +29,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -96,7 +96,7 @@ class MainActivity : ComponentActivity() {
                 Surface(
                     modifier = Modifier
                         .fillMaxSize()
-                        .safeDrawingPadding(),
+                        .statusBarsPadding(),
                     color = MaterialTheme.colorScheme.background
                 ) {
                     MainScreen()
@@ -347,13 +347,16 @@ private fun WebViewWithRefresher(
                             .not()
                     ) return false
 
-                    // Open external links in web browser
-                    try {
-                        Intent(Intent.ACTION_VIEW, request?.url).apply {
-                            context.startActivity(this, null)
+                    // Open external links in web browser (http/https only)
+                    val uri = request?.url
+                    if (uri?.scheme == "http" || uri?.scheme == "https") {
+                        try {
+                            Intent(Intent.ACTION_VIEW, uri).apply {
+                                context.startActivity(this, null)
+                            }
+                        } catch (e: Exception) {
+                            if (BuildConfig.DEBUG) e.printStackTrace()
                         }
-                    } catch (e: Exception) {
-                        if (BuildConfig.DEBUG) e.printStackTrace()
                     }
 
                     // Indicate that the URL loading is handled
